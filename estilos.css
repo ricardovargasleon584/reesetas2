@@ -16,17 +16,6 @@
   --color-texto: #e6e6b4;
   --color-footer: #1a0f0f;
 }
-/* ======= CSS ADAPTABLE (móvil + iPad) ======= */
-/* Variables base */
-:root{
-  --gap: 18px;
-  --radius: 12px;
-  --card-media-desktop: 220px;
-  --card-media-tablet: 180px;
-  --transition-fast: 320ms;
-  --transition-medium: 480ms;
-  --glass: rgba(255,255,255,0.04);
-}
 
 /* Preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
