@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lasaña clásica — Sabores Semánticos</title>
+  <link rel="stylesheet" href="estilos.css">
+  <meta name="description" content="Receta paso a paso de lasaña clásica con ingredientes y tiempo de preparación.">
+</head>
+<body>
+    <button id="theme-toggle">Cambiar Modo</button>
+
+    <header class="site-header">
+     <div class="container nav">
+      <div class="brand">
+        <div class="logo">S& S</div>
+        <div>
+          <div style="font-weight:800; font-family:'Playfair Display', serif">Sabores & Sazón</div>
+          <div class="muted" style="font-size:12px">Blog culinario • Recetas & tips</div>
+        </div>
+         <div class="hamburger" onclick="toggleMenu()">
+        <div></div><div></div><div></div>
+      </div>
+      </div><nav aria-label="Navegación principal">
+    <ul>
+      <li><a href="index.html" title="Ir a la página principal">Inicio</a></li>
+    
+          <li><a href="ensalada.html" title="ver receta">ensalda mediterrnea</a></li>
+          <li><a href="tacos_de_pollo.html" title="ver receta">tacos de pollo</a></li>
+    </ul>
+  </nav>
+  
+  </header>
+
+  <main class="container">
+    <article class="receta" aria-labelledby="titulo-receta">
+      <header>
+        <h2 id="titulo-receta">lasaña clásica</h2>
+        <p class="meta">Rinde: 6 porciones — Tiempo: <time datetime="PT90M">1 h 30 min</time></p>
+      </header>
+
+      <figure>
+        <img src="lasaña.jpeg" alt="Fuente de lasaña recién horneada" width="900" height="500">
+        <figcaption>Lasaña casera lista para servir.</figcaption>
+      </figure>
+
+      <section aria-labelledby="ingredientes">
+        <h3 id="ingredientes">Ingredientes</h3>
+        <ul class="count">
+          <li>12 placas de lasaña</li>
+          <li>500 g de carne molida</li>
+          <li>800 g de salsa de tomate</li>
+          <li>300 g de queso rallado</li>
+          <li>1 cebolla, 2 dientes de ajo, sal y pimienta</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="pasos">
+        <h3 id="pasos">Preparación</h3>
+        <ol class="count">
+          <li>Sofríe la cebolla y el ajo. Agrega la carne y cocina hasta dorar.</li>
+          <li>Incorpora la salsa de tomate, sazona y deja cocinar 15 minutos.</li>
+          <li>Arma la lasaña en capas: salsa, placas, queso. Repite y termina con queso.</li>
+          <li>Hornea a 180°C por 30-40 minutos hasta dorar.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="consejos">
+        <h3 id="consejos">Consejos</h3>
+        <p>Si deseas una opción vegetariana, sustituye la carne por berenjena asada o lentejas guisadas.</p>
+      </section>
+
+      <footer class="receta-footer">
+        <p>Autor: <span>ricardo vargas leon </span></p>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      
+   <footer class="container">
+    <div style="margin-top:24px">
+      © <strong>Sabores & Sazón</strong> — Ricardo Vargas León  
+      • <span class="muted">Sigue en redes para más recetas</span>
+      <div class="socials">
+        <a href="https://web.facebook.com/rickys.leon.5/" target="_blank">📘 Facebook: @Rickys León </a>
+        <a href="https://instagram.com/rickysleon" target="_blank">📸 Instagram: @rickys leon</a>
+      </div>
+    </div>
+  </footer>
+      <p><a href="index.html" title="Volver al inicio"; class="count">← Volver al inicio</a></p>
+    </div>
+  </footer>
+  <script>
+    function toggleMenu(){
+      document.querySelector('nav ul').classList.toggle('active');
+    }
+
+    // simple single-file "page" navigation
+    function openRecipe(e, id){
+      e.preventDefault();
+      document.querySelectorAll('#pages > article').forEach(a=> a.style.display='none');
+      const target = document.getElementById(id);
+      if(target) target.style.display = 'block';
+      target.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    function closePages(e){
+      e.preventDefault();
+      document.querySelectorAll('#pages > article').forEach(a=> a.style.display='none');
+      document.getElementById('recetas').scrollIntoView({behavior:'smooth'});
+    }
+
+    // entrance animation trigger
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{
+        el.style.animationDelay = (i*80)+'ms';
+      });
+    });
+    const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Cargar el modo guardado en localStorage al inicio
+if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+}
+
+themeToggle.addEventListener('click', () => {
+    // Alternar la clase dark-mode en el body
+    body.classList.toggle('dark-mode');
+
+    // Guardar la preferencia del usuario en localStorage
+    if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+    } else {
+        localStorage.setItem('theme', 'light');
+    }
+});
+  </script>
+</body>
+</html>

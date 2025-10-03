@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ensalada Mediterránea — Sabores Semánticos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">S& S</div>
+        <div>
+          <div style="font-weight:800; font-family:'Playfair Display', serif">Sabores & Sazón</div>
+          <div class="muted" style="font-size:12px">Blog culinario • Recetas & tips</div>
+        </div>
+         <div class="hamburger" onclick="toggleMenu()">
+        <div></div><div></div><div></div>
+      </div>
+      </div><nav aria-label="Navegación principal">
+    <ul>
+      <li><a href="index.html" title="Ir a la página principal">Inicio</a></li>
+          <li><a href="lasaña.html" title="Ver receta de lasaña">lasaña clásica</a></li>
+          <li><a href="tacos_de_pollo.html" title="ver receta">tacos de pollo</a></li>
+    </ul>
+  </nav>
+  </header>
+
+  <main class="container">
+    <article class="receta">
+      <h2>Ensalada Mediterránea</h2>
+      <figure>
+        <img src="ensalada.jpeg" alt="Ensalada mediterránea con verduras frescas">
+        <figcaption>Ideal para acompañar platos principales.</figcaption>
+      </figure>
+
+      <h3>Ingredientes</h3>
+      <ul class="count">
+        <li>2 tomates</li>
+        <li>1 pepino</li>
+        <li>100 g queso feta</li>
+        <li>Aceitunas negras, aceite de oliva, sal y orégano</li>
+      </ul>
+
+      <h3>Preparación</h3>
+      <ol class="count">
+        <li>Corta las verduras en cubos.</li>
+        <li>Mezcla en un bol con el queso y las aceitunas.</li>
+        <li>Aliña con aceite de oliva, sal y orégano al gusto.</li>
+      </ol>
+    </article>
+    <footer class="container">
+    <div style="margin-top:24px">
+      © <strong>Sabores & Sazón</strong> — Ricardo Vargas León  
+      • <span class="muted">Sigue en redes para más recetas</span>
+      <div class="socials">
+        <a href="https://web.facebook.com/rickys.leon.5/" target="_blank">📘 Facebook: @Rickys León </a>
+        <a href="https://instagram.com/rickysleon" target="_blank">📸 Instagram: @rickys leon</a>
+      </div>
+    </div>
+  </footer>
+  </main>
+  <script>
+    function toggleMenu(){
+      document.querySelector('nav ul').classList.toggle('active');
+    }
+
+    // simple single-file "page" navigation
+    function openRecipe(e, id){
+      e.preventDefault();
+      document.querySelectorAll('#pages > article').forEach(a=> a.style.display='none');
+      const target = document.getElementById(id);
+      if(target) target.style.display = 'block';
+      target.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    function closePages(e){
+      e.preventDefault();
+      document.querySelectorAll('#pages > article').forEach(a=> a.style.display='none');
+      document.getElementById('recetas').scrollIntoView({behavior:'smooth'});
+    }
+
+    // entrance animation trigger
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{
+        el.style.animationDelay = (i*80)+'ms';
+      });
+    });
+    const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Cargar el modo guardado en localStorage al inicio
+if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+}
+
+themeToggle.addEventListener('click', () => {
+    // Alternar la clase dark-mode en el body
+    body.classList.toggle('dark-mode');
+
+    // Guardar la preferencia del usuario en localStorage
+    if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+    } else {
+        localStorage.setItem('theme', 'light');
+    }
+});
+  </script>
+</body>
+</html>
